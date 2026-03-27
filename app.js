@@ -137,15 +137,21 @@ const App = {
   },
 
   applyTheme(themeId) {
-    document.body.classList.remove('theme-arcobaleno', 'theme-spazio', 'theme-princess', 'theme-oceano', 'theme-foresta');
+    this.shopItems.filter(i => i.cat.includes('Temi')).forEach(item => {
+      const cls = item.id.replace('tema_', 'theme-').replace('theme_', 'theme-');
+      document.body.classList.remove(cls);
+    });
     if (themeId) {
-      const cls = themeId.replace('tema_', 'theme-');
+      const cls = themeId.replace('tema_', 'theme-').replace('theme_', 'theme-');
       document.body.classList.add(cls);
     }
   },
 
   applyCursor(cursorId) {
-    document.body.classList.remove('cursor-magia', 'cursor-spada');
+    this.shopItems.filter(i => i.cat.includes('Cursori')).forEach(item => {
+      const cls = item.id.replace('_', '-');
+      document.body.classList.remove(cls);
+    });
     if (cursorId) {
       const cls = cursorId.replace('_', '-');
       document.body.classList.add(cls);
